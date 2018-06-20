@@ -77,4 +77,13 @@ prevelance_th<-2
 source('prevalencefiltering.R')
 merged_mapping_biom_flt_unidentified_Phylum<-prevalence_filter(merged_mapping_biom,prevelance_th)
 ```
+
+### Filter entries with unidentied Phylum.
+
+```{r filterphylum, fig.width=15, fig.height=10,echo=FALSE}
+ggplot(merged_mapping_biom_flt_unidentified_Phylum$prevdf1, aes(TotalAbundance, Prevalence, color = Phylum)) +
+  geom_hline(yintercept = merged_mapping_biom_flt_unidentified_Phylum$prev_th, alpha = 0.5, linetype = 2) +
+  geom_point(size = 2, alpha = 0.7) +
+  scale_y_log10() + scale_x_log10() +xlab("Total~Abundance") +facet_wrap(~ Phylum)
+```
 ![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/prevalenceFilter.png)
