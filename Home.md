@@ -1,3 +1,3 @@
 ### Bioinformatics Projects
 
-1.<a href>16s Microbiome Data Analysis</a>
+1.<a href='https://github.com/wijerasa/bioinformatics-projects/wiki/16s-Microbiome-Data-Analysis'>16s Microbiome Data Analysis</a>
