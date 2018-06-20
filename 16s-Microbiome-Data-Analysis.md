@@ -308,4 +308,44 @@ plotCorr(obj = obj_file_aband_graph, n = 200, cexRow = 0.25, cexCol = 0.25, trac
 ```
 ![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/HeatMaps2.png)
 
-In here all the "NOTA"s and "f_" are summarized as "Unassigned". In put is manually created.
+In here all the "NOTA"s and "f_" are summarized as "Unassigned". Input is manually created.
+
+```r
+m_merged_mapping_biom_flt_Abun_graph_df_family <-read.delim("m_merged_mapping_biom_flt_Abun_graph_df_family_01_17_17_mod.txt", header = T)
+
+source('plotabundancebar_g.R')
+```
+
+```r
+plot_abundance_bar(m_merged_mapping_biom_flt_Abun_graph_df_family,"Relative Abundances", level, level, col)
+```
+
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu1_NOTA.png)
+
+```r
+plot_abundance_violin(m_merged_mapping_biom_flt_Abun_graph_df_family,"Relative Abundances", level, level)
+```
+
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu2_NOTA.png)
+
+```r
+class_sort_order_tss<-unique(as.vector(as.data.frame(m_merged_mapping_biom_flt_Abun_graph_df_family))[['Family']])
+s1<-m_merged_mapping_biom_flt_Abun_graph_df_family[m_merged_mapping_biom_flt_Abun_graph_df_family$Abundance>0,]
+
+target_Age<-c("CO","RE", "CR", "HW")
+s1$Treatment<-reorder.factor(s1$Treatment, new.order=target_Age)
+s1$Family<-reorder.factor(s1$Family, new.order=class_sort_order_tss)
+plot_abundance_violin(s1,"Relative Abundances", level, level)
+```
+
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu3_NOTA.png)
+
+```r
+source('plotabundancebar_g.R')
+n2<-length(class_sort_order_tss)
+n2<-49
+col<-setColor(n2)
+plot_abundance_bar(s1,"Relative Abundances", level, level, col)
+```
+
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu4_NOTA.png)
