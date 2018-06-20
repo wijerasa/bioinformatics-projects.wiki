@@ -229,7 +229,6 @@ obj_normalized_flr<-normalization_filter_css(obj,present,depth,normalization_met
 
 Transform to relative abundance.
 
-CE
 ```r
 source('plotabundancevioline_g.R')
 obj_file_aband_graph<-obj_normalized_flr
@@ -248,3 +247,37 @@ m_or_df_aggTax_obj_file_aband_graph_merged<- subset(m_or_df_aggTax_obj_file_aban
 m_or_df_aggTax_obj_file_aband_graph_merged$Age<-reorder.factor(m_or_df_aggTax_obj_file_aband_graph_merged$Treatment, new.order=target_Age)
 ```
 
+```r
+plot_abundance_violin(m_or_df_aggTax_obj_file_aband_graph_merged,"Relative Abundances", level, level)
+```
+
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu1_CSS.png)
+
+```r
+source('plotabundancebar_g.R')
+n<-length(unique(m_or_df_aggTax_obj_file_aband_graph_merged$Family))
+col<-setColor(n)
+plot_abundance_bar(m_or_df_aggTax_obj_file_aband_graph_merged,"Relative Abundances", level, level, col)
+```
+
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu2_CSS.png)
+
+## Presence-absence testing
+
+The hypothesis for the implemented presence-absence test is that the proportion/odds of a given feature present is higher/lower among one group of individuals compared to another, and we want to test whether any difference in the proportions observed is significant.
+
+```r
+mrEx_obj_pr_ab<-obj_file_aband_graph
+factor_test<-pData(mrEx_obj_pr_ab)$Treatment
+
+res_pr_ab<-fitPA(mrEx_obj_pr_ab,cl=factor_test)
+t_rank_bind_res_pr_ab<-cbind(res_pr_ab,fData(mrEx_obj_pr_ab))
+head(t_rank_bind_res_pr_ab[order(t_rank_bind_res_pr_ab$adjPvalues),])
+
+```
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/presence-abs1.png)
+
+```r
+tail(t_rank_bind_res_pr_ab[order(t_rank_bind_res_pr_ab$adjPvalues),])
+```
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/presence-abs2.png)
