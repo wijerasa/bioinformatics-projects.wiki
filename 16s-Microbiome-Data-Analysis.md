@@ -19,7 +19,6 @@ library("DESeq2")
 library("ggplot2")
 library('gridExtra')
 library('msa')
-#library('dada2')
 library('scales')
 library("RColorBrewer") 
 library('plyr')
@@ -34,14 +33,19 @@ library('gss')
 
 ### Loading Qiime meta data to Phyloseq library
 
-
-
 Now loading "biom" file to Phyloseq library
+
 ```{r  parameters}
-
-
 biom_file<-"otu_table_mc10_w_tax.biom"
 mapping_file<-"161108_batch_mod_corrected.txt"
 treefilename<-"rep_set.tre"
+```
 
+Now loading "biom" file to Phyloseq library
+```{r loadingmetadata}
+biom_otu_tax<-import_biom(biom_file, treefilename=treefilename)
+import_merged_biom<-import_qiime_sample_data(mapping_file)
+mapping_file<-subset_samples(import_merged_biom, !IncubationDate==0) #Remove 0 day
+merged_mapping_biom<-merge_phyloseq(biom_otu_tax,mapping_file)
+colnames(tax_table(merged_mapping_biom))<-c("kingdom", "Phylum","Class", "Order", "Family", "Genus", "species")
 ```
