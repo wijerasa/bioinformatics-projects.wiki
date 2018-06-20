@@ -77,4 +77,4 @@ prevelance_th<-2
 source('prevalencefiltering.R')
 merged_mapping_biom_flt_unidentified_Phylum<-prevalence_filter(merged_mapping_biom,prevelance_th)
 ```
-[](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/prevalenceFilter.png)
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/prevalenceFilter.png)
