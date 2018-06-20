@@ -200,13 +200,13 @@ col<-setColor(n)
 plot_abundance_bar(m_merged_mapping_biom_flt_unidentified_Phylum_CE,"Relative Abundances", level, level, col)
 ```
 
-![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu2_NOTA.png)
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu1_NOTA.png)
 
 
 ## metagenomeSeq
 
 Now loading "biom" file to metagenomicseq library
-```{r loadingmetadata2}
+```r
 merged_mapping_biom<-subset_samples(merged_mapping_biom,!Description %in% c('RE22','RE23', 'RE32'))
 phenotypeData<-AnnotatedDataFrame(as.data.frame(sample_data(merged_mapping_biom)))
 TAXdata<-AnnotatedDataFrame(as.data.frame(tax_table(merged_mapping_biom)))
@@ -231,7 +231,6 @@ Transform to relative abundance.
 
 CE
 ```r
-```{r vgraphD2}
 source('plotabundancevioline_g.R')
 obj_file_aband_graph<-obj_normalized_flr
 
