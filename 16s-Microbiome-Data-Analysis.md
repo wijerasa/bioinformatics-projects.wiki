@@ -281,3 +281,31 @@ head(t_rank_bind_res_pr_ab[order(t_rank_bind_res_pr_ab$adjPvalues),])
 tail(t_rank_bind_res_pr_ab[order(t_rank_bind_res_pr_ab$adjPvalues),])
 ```
 ![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/presence-abs2.png)
+
+### Unique OTUs or features
+
+To find features absent from any number of classes the function uniqueFeatures provides a table of the feature ids, the number of positive features and reads for each group. Thresholding for the number of positive samples or reads required are options.
+
+```r
+mrEx_obj_cor_t<-obj_file_aband_graph
+factor_test<-pData(mrEx_obj_pr_ab)[["Treatment"]]
+uniqueFeatures(mrEx_obj_cor_t, factor_test, nsamples = 10, nreads = 100)
+```
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/unique_OTUs.png)
+
+### HeatMaps and PCA plots
+```r
+treatment<-pData(obj_file_aband_graph)$Treatment
+heatmapColColors <-brewer.pal(12, "Set3")[as.integer(factor(treatment))]
+heatmapCols <-colorRampPalette(brewer.pal(9, "RdBu"))(50)
+plotMRheatmap(obj = obj_file_aband_graph, n = 200, cexRow = 0.4, cexCol = 0.4, trace = "none", col = heatmapCols, ColSideColors = heatmapColColors)
+```
+
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/HeatMaps1.png)
+
+```r
+plotCorr(obj = obj_file_aband_graph, n = 200, cexRow = 0.25, cexCol = 0.25, trace = "none", dendrogram = "none", col = heatmapCols)
+```
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/HeatMaps2.png)
+
+In here all the "NOTA"s and "f_" are summarized as "Unassigned". In put is manually created.
