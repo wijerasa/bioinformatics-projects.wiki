@@ -191,7 +191,7 @@ m_merged_mapping_biom_flt_unidentified_Phylum_CE$Family<-reorder.factor(m_merged
 plot_abundance_violin(m_merged_mapping_biom_flt_unidentified_Phylum_CE,"Relative Abundances", level, level)
 ```
 
-![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu1_NOTA.png)
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu2_NOTA.png)
 
 ```r
 source('plotabundancebar_g.R')
