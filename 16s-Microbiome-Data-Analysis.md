@@ -68,3 +68,12 @@ tax_table(merged_mapping_biom_edit)<-gsub("s__(\\[)","\\1",tax_table(merged_mapp
 
 merged_mapping_biom<-merged_mapping_biom_edit
 ```
+### Prevalence filtering
+
+phyloseq provides useful tools for filtering, subsetting, and agglomerating taxa – a task that is often appropriate or even necessary for effective analysis of microbiome count data. In this subsection, we graphically explore the prevalence of taxa in the example dataset and demonstrate how this can be used as a filtering criterion. One of the reasons to filter in this way is to avoid spending much time analyzing taxa that were only rarely seen.
+
+```{r prev}
+prevelance_th<-2
+source('prevalencefiltering.R')
+merged_mapping_biom_flt_unidentified_Phylum<-prevalence_filter(merged_mapping_biom,prevelance_th)
+```
