@@ -78,7 +78,7 @@ source('prevalencefiltering.R')
 merged_mapping_biom_flt_unidentified_Phylum<-prevalence_filter(merged_mapping_biom,prevelance_th)
 ```
 
-### Filter entries with unidentied Phylum.
+### Filter entries with unidentied Phylum
 
 ```{r filterphylum, fig.width=15, fig.height=10,echo=FALSE}
 ggplot(merged_mapping_biom_flt_unidentified_Phylum$prevdf1, aes(TotalAbundance, Prevalence, color = Phylum)) +
@@ -87,3 +87,25 @@ ggplot(merged_mapping_biom_flt_unidentified_Phylum$prevdf1, aes(TotalAbundance, 
   scale_y_log10() + scale_x_log10() +xlab("Total~Abundance") +facet_wrap(~ Phylum)
 ```
 ![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/prevalenceFilter.png)
+
+### Filtering and Normalization
+
+Please read following articles before your pcik your normalization method and the cut-off thresholds.
+
+1. [Qiime](http://qiime.org/scripts/normalize_table.html)
+2. [CSS and TSS](http://www.nature.com/nmeth/journal/v10/n12/full/nmeth.2658.html)
+3. [More filtering](http://f1000research.com/articles/5-1492/v1)
+
+If you are using "TSS" method to normalize your data and using [filtering](http://f1000research.com/articles/5-1492/v1) method describes here,please fill the following section.
+
+#### TSS
+```{r normalization}
+normalization_method<-"TSS"
+source('normalization_tss.R')
+merged_mapping_biom_norm_tss<-normalization_filter_tss(merged_mapping_biom_flt_unidentified_Phylum$flt_b,normalization_method)
+```
+
+#### Rarefying
+```{r normalization3}
+samplesize<-500
+merged_mapping_biom_norm_raref<-rarefy_even_depth(merged_mapping_biom,  sample.size = samplesize, replace=F)
