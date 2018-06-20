@@ -31,3 +31,17 @@ library('metagenomeSeq')
 library('biomformat')
 library('gss')
 ```
+
+### Loading Qiime meta data to Phyloseq library
+
+
+
+Now loading "biom" file to Phyloseq library
+```{r  parameters}
+
+
+biom_file<-"otu_table_mc10_w_tax.biom"
+mapping_file<-"161108_batch_mod_corrected.txt"
+treefilename<-"rep_set.tre"
+
+```
