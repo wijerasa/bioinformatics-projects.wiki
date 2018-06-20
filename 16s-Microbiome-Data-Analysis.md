@@ -144,3 +144,108 @@ ggsave(file="plot_ordination_without_Outliers.png", width=15, height=10)
 
 ```
 ![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/NMDS_p4.png)
+
+If you are using "CSS" method to normalize your data and using [filtering](http://www.bioconductor.org/packages/devel/bioc/vignettes/metagenomeSeq/inst/doc/metagenomeSeq.pdf) method describes here,please fill the following section.
+
+### Abundance Plot
+
+Here we using TSS normalised data to plot.
+
+#### Viloline plot and Bargraphs
+
+Transform to relative abundance. Save as new object.
+
+```r
+source('plotabundancevioline_g.R')
+biom_file_aband_graph<-merged_mapping_biom_norm_tss
+colname_fltr<-'Treatment'
+level<-"Family"
+
+setColor<-function(n){
+  
+ qual_col_pals = brewer.pal.info[brewer.pal.info$category == 'qual',]
+col_vector = unlist(mapply(brewer.pal, qual_col_pals$maxcolors, rownames(qual_col_pals)))
+col=sample(col_vector, n)
+return(col)
+  
+}
+
+target_Age<-c("CO","RE", "CR", "HW")
+
+m_merged_mapping_biom_flt_unidentified_Phylum_CE <- psmelt(biom_file_aband_graph)
+m_merged_mapping_biom_flt_unidentified_Phylum_CE_NAF<-NAToUnknown(m_merged_mapping_biom_flt_unidentified_Phylum_CE, unknown='NOTA')
+
+class_sort_order_tss<-unique(as.vector(as.data.frame(m_merged_mapping_biom_flt_unidentified_Phylum_CE_NAF))[['Family']])
+isUnknown<-"Unknown" %in% class_sort_order_tss
+if(isUnknown ){
+  class_sort_order_tss$"Unknown"<-NULL
+  lastUnknows<-c(levels(withoutUnknows), "Unknown")
+}else{
+  lastUnknows<-class_sort_order_tss
+}
+m_merged_mapping_biom_flt_unidentified_Phylum_CE<-subset(m_merged_mapping_biom_flt_unidentified_Phylum_CE_NAF, Abundance > 0)
+m_merged_mapping_biom_flt_unidentified_Phylum_CE$Treatment<-reorder.factor(m_merged_mapping_biom_flt_unidentified_Phylum_CE$Treatment, new.order=target_Age)
+m_merged_mapping_biom_flt_unidentified_Phylum_CE$Family<-reorder.factor(m_merged_mapping_biom_flt_unidentified_Phylum_CE$Family, new.order=class_sort_order_tss)
+```
+```r
+plot_abundance_violin(m_merged_mapping_biom_flt_unidentified_Phylum_CE,"Relative Abundances", level, level)
+```
+
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu1_NOTA.png)
+
+```r
+source('plotabundancebar_g.R')
+n<-length(class_sort_order_tss)
+col<-setColor(n)
+plot_abundance_bar(m_merged_mapping_biom_flt_unidentified_Phylum_CE,"Relative Abundances", level, level, col)
+```
+
+![](https://github.com/wijerasa/bioinformatics-projects/blob/master/16s/Images/relative_abu2_NOTA.png)
+
+
+## metagenomeSeq
+
+Now loading "biom" file to metagenomicseq library
+```{r loadingmetadata2}
+merged_mapping_biom<-subset_samples(merged_mapping_biom,!Description %in% c('RE22','RE23', 'RE32'))
+phenotypeData<-AnnotatedDataFrame(as.data.frame(sample_data(merged_mapping_biom)))
+TAXdata<-AnnotatedDataFrame(as.data.frame(tax_table(merged_mapping_biom)))
+OTUdata<-as(otu_table(merged_mapping_biom), "matrix")
+obj<-newMRexperiment(OTUdata, phenoData = phenotypeData, featureData = TAXdata)
+```
+
+
+#### CSS
+```{r normalization2}
+normalization_method<-"CSS"
+present<-1
+depth<-1000
+source('normalization_css.R')
+obj_normalized_flr<-normalization_filter_css(obj,present,depth,normalization_method)
+```
+### Here we using CSS normalised data to plot.
+
+#### Viloline plot and Bargraphs
+
+Transform to relative abundance.
+
+CE
+```r
+```{r vgraphD2}
+source('plotabundancevioline_g.R')
+obj_file_aband_graph<-obj_normalized_flr
+
+level<-"Family"
+target_Age<-c("CO","RE", "CR", "HW")
+#Oreder your x-axis with a X factor (Age)
+aggTax_obj_file_aband_graph<-as.data.frame(aggTax(obj_file_aband_graph,lvl=level, out="matrix", norm=T))
+pdata_obj_file_aband_graph<- as.data.frame(pData(obj_file_aband_graph)[,c(1,5,6)])
+df_aggTax_obj_file_aband_graph<-as.data.frame(t(aggTax_obj_file_aband_graph))
+or_df_aggTax_obj_file_aband_graph<-df_aggTax_obj_file_aband_graph[order(rownames(df_aggTax_obj_file_aband_graph)),]
+or_df_aggTax_obj_file_aband_graph_merged<-cbind(or_df_aggTax_obj_file_aband_graph, pdata_obj_file_aband_graph[order(rownames(pdata_obj_file_aband_graph)),])
+
+m_or_df_aggTax_obj_file_aband_graph_merged<-melt(or_df_aggTax_obj_file_aband_graph_merged, id=c("X.SampleID", "IncubationDate", "Treatment"), variable.name=level, value.name = "Abundance" )
+m_or_df_aggTax_obj_file_aband_graph_merged<- subset(m_or_df_aggTax_obj_file_aband_graph_merged, Abundance > 0)
+m_or_df_aggTax_obj_file_aband_graph_merged$Age<-reorder.factor(m_or_df_aggTax_obj_file_aband_graph_merged$Treatment, new.order=target_Age)
+```
+
