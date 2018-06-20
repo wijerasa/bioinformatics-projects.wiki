@@ -35,14 +35,15 @@ library('gss')
 
 Now loading "biom" file to Phyloseq library
 
-```{r  parameters}
+```r
 biom_file<-"otu_table_mc10_w_tax.biom"
 mapping_file<-"161108_batch_mod_corrected.txt"
 treefilename<-"rep_set.tre"
 ```
 
 Now loading "biom" file to Phyloseq library
-```{r loadingmetadata}
+
+```r
 biom_otu_tax<-import_biom(biom_file, treefilename=treefilename)
 import_merged_biom<-import_qiime_sample_data(mapping_file)
 mapping_file<-subset_samples(import_merged_biom, !IncubationDate==0) #Remove 0 day
@@ -50,7 +51,7 @@ merged_mapping_biom<-merge_phyloseq(biom_otu_tax,mapping_file)
 colnames(tax_table(merged_mapping_biom))<-c("kingdom", "Phylum","Class", "Order", "Family", "Genus", "species")
 ```
 
-```{r}
+```r
 merged_mapping_biom_edit<-merged_mapping_biom
 tax_table( merged_mapping_biom_edit)<-gsub("k__([[:alnum:]])","\\1",tax_table( merged_mapping_biom_edit))
 tax_table(merged_mapping_biom_edit)<-gsub("p__([[:alnum:]])","\\1",tax_table(merged_mapping_biom_edit))
@@ -72,7 +73,7 @@ merged_mapping_biom<-merged_mapping_biom_edit
 
 phyloseq provides useful tools for filtering, subsetting, and agglomerating taxa – a task that is often appropriate or even necessary for effective analysis of microbiome count data. In this subsection, we graphically explore the prevalence of taxa in the example dataset and demonstrate how this can be used as a filtering criterion. One of the reasons to filter in this way is to avoid spending much time analyzing taxa that were only rarely seen.
 
-```{r prev}
+```r
 prevelance_th<-2
 source('prevalencefiltering.R')
 merged_mapping_biom_flt_unidentified_Phylum<-prevalence_filter(merged_mapping_biom,prevelance_th)
@@ -80,7 +81,7 @@ merged_mapping_biom_flt_unidentified_Phylum<-prevalence_filter(merged_mapping_bi
 
 ### Filter entries with unidentied Phylum
 
-```{r filterphylum, fig.width=15, fig.height=10,echo=FALSE}
+```r
 ggplot(merged_mapping_biom_flt_unidentified_Phylum$prevdf1, aes(TotalAbundance, Prevalence, color = Phylum)) +
   geom_hline(yintercept = merged_mapping_biom_flt_unidentified_Phylum$prev_th, alpha = 0.5, linetype = 2) +
   geom_point(size = 2, alpha = 0.7) +
@@ -106,16 +107,18 @@ merged_mapping_biom_norm_tss<-normalization_filter_tss(merged_mapping_biom_flt_u
 ```
 
 #### Rarefying
-```{r normalization3}
+```r
 samplesize<-500
 merged_mapping_biom_norm_raref<-rarefy_even_depth(merged_mapping_biom,  sample.size = samplesize, replace=F)
 
-```{r fig.width=15, fig.height=10}
+```r
 merged_mapping_biom_norm_raref.ord<-ordinate(merged_mapping_biom_norm_raref, "NMDS", "bray", trymax=1000)
 
 plot_ordination(merged_mapping_biom_norm_raref, merged_mapping_biom_norm_raref.ord, type="taxa", color="Class", title='Class')+theme(axis.text.x = element_text(angle = 90, hjust = 0.5,vjust=0.5, size=8), panel.grid.major = element_blank(), panel.grid.minor = element_blank(), panel.border = element_blank(), panel.background =element_rect(fill='black', colour='black'), plot.background=element_rect(fill="gray80"))
 ```
+![]()
 
 ```r
 plot_ordination(merged_mapping_biom_norm_raref, merged_mapping_biom_norm_raref.ord, type="sample", color="Treatment", title='Sample', label="Description")+theme(axis.text.x = element_text(angle = 90, hjust = 0.5,vjust=0.5, size=8), panel.grid.major = element_blank(), panel.grid.minor = element_blank(), panel.border = element_blank(), panel.background =element_rect(fill='black', colour='black'), plot.background=element_rect(fill="gray80")) +geom_point(size = 3)
 ```
+![]()
