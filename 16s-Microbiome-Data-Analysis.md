@@ -1,4 +1,3 @@
-# 16s Microbiome Data Analysis
 
 This document is a guide to do the downstream analysis of 16s Microbiome data analysis.
 Following packages are used to do the data analysis. Please follow the documentation of each package for more details. 
@@ -7,6 +6,8 @@ Following packages are used to do the data analysis. Please follow the documenta
  - [metagenomeSeq](https://bioconductor.org/packages/release/bioc/html/metagenomeSeq.html)
  
 
+
+***
 
 ### Required R Libraries
 
